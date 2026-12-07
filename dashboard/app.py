@@ -76,10 +76,10 @@ with abas[0]:
         col1, col2 = st.columns(2)
         col1.plotly_chart(px.bar(t, x="ano_mes", y="videos_publicados", title="Vídeos publicados por mês",
                                  color_discrete_sequence=[COR], labels={"ano_mes": "", "videos_publicados": "vídeos"}),
-                          use_container_width=True)
+                          width="stretch")
         col2.plotly_chart(px.line(t, x="ano_mes", y="comentarios", title="Comentários por mês (engajamento do público)",
                                   markers=True, color_discrete_sequence=[COR], labels={"ano_mes": ""}),
-                          use_container_width=True)
+                          width="stretch")
     s = ler("q04_sentimento_mensal")
     if not s.empty:
         s["ano_mes"] = pd.to_datetime(s["ano_mes"])
@@ -87,7 +87,7 @@ with abas[0]:
                        var_name="sentimento", value_name="qtd")
         st.plotly_chart(px.bar(longo, x="ano_mes", y="qtd", color="sentimento", color_discrete_map=CORES_SENT,
                                title="Sentimento dos comentários ao longo do tempo", labels={"ano_mes": ""}),
-                        use_container_width=True)
+                        width="stretch")
 
 # ---------------- Marcas ----------------
 with abas[1]:
@@ -95,12 +95,12 @@ with abas[1]:
     if not m.empty:
         col1, col2 = st.columns(2)
         col1.plotly_chart(px.pie(m, names="marca", values="views", hole=0.45,
-                                 title="Share of voice: visualizações por marca"), use_container_width=True)
+                                 title="Share of voice: visualizações por marca"), width="stretch")
         col2.plotly_chart(px.bar(m, x="marca", y=["pct_positivo", "pct_negativo"], barmode="group",
                                  color_discrete_sequence=["#2E7D32", "#C62828"],
                                  title="Percepção nos comentários (% positivo e % negativo)",
-                                 labels={"value": "%", "variable": ""}), use_container_width=True)
-        st.dataframe(m, use_container_width=True, hide_index=True)
+                                 labels={"value": "%", "variable": ""}), width="stretch")
+        st.dataframe(m, width="stretch", hide_index=True)
 
 # ---------------- Temas ----------------
 with abas[2]:
@@ -110,15 +110,15 @@ with abas[2]:
         col1, col2 = st.columns(2)
         col1.plotly_chart(px.bar(tm, x="comentarios", y="tema", orientation="h", color_discrete_sequence=[COR],
                                  title="Assuntos mais citados nos comentários", labels={"tema": ""}),
-                          use_container_width=True)
+                          width="stretch")
         col2.plotly_chart(px.bar(tm, x="pct_negativo", y="tema", orientation="h",
                                  color_discrete_sequence=["#C62828"],
                                  title="% de comentários negativos por tema (pontos de dor)",
-                                 labels={"tema": "", "pct_negativo": "% negativo"}), use_container_width=True)
+                                 labels={"tema": "", "pct_negativo": "% negativo"}), width="stretch")
     pf = ler("q10_perguntas_frequentes")
     if not pf.empty:
         st.subheader("Perguntas mais curtidas do público")
-        st.dataframe(pf[["texto", "likes", "ano_mes", "marcas"]], use_container_width=True, hide_index=True)
+        st.dataframe(pf[["texto", "likes", "ano_mes", "marcas"]], width="stretch", hide_index=True)
 
 # ---------------- Culturas ----------------
 with abas[3]:
@@ -127,11 +127,11 @@ with abas[3]:
         col1, col2 = st.columns(2)
         col1.plotly_chart(px.bar(cu.sort_values("views"), x="views", y="cultura", orientation="h",
                                  color_discrete_sequence=[COR], title="Visualizações de vídeos por cultura",
-                                 labels={"cultura": ""}), use_container_width=True)
+                                 labels={"cultura": ""}), width="stretch")
         col2.plotly_chart(px.bar(cu.sort_values("mencoes_comentarios"), x="mencoes_comentarios", y="cultura",
                                  orientation="h", color_discrete_sequence=["#F9A825"],
                                  title="Menções nos comentários por cultura", labels={"cultura": ""}),
-                          use_container_width=True)
+                          width="stretch")
 
 # ---------------- Intenção de compra ----------------
 with abas[4]:
@@ -143,7 +143,7 @@ with abas[4]:
                   f"{100 * total / max(ic['comentarios'].sum(), 1):.1f}% dos comentários")
         st.plotly_chart(px.bar(ic, x="ano_mes", y="com_intencao_compra", color_discrete_sequence=["#F9A825"],
                                title="Sinais de intenção de compra por mês", labels={"ano_mes": ""}),
-                        use_container_width=True)
+                        width="stretch")
 
 # ---------------- Goiás ----------------
 with abas[5]:
@@ -158,7 +158,7 @@ with abas[5]:
                                color_discrete_sequence=["#1565C0", "#9E9E9E"],
                                title="Distribuição de temas: conversas que citam Goiás x demais",
                                labels={"value": "% dos comentários com tema", "tema": "", "variable": ""}),
-                        use_container_width=True)
+                        width="stretch")
         st.caption("Amostra de comentários que citam Goiás tende a ser pequena; interprete como indicativo.")
 
 # ---------------- Conteúdos e canais ----------------
@@ -168,7 +168,7 @@ with abas[6]:
         tv["link"] = "https://youtu.be/" + tv["video_id"]
         st.subheader("Vídeos de maior alcance")
         st.dataframe(tv[["titulo", "canal", "views", "taxa_engajamento_pct", "duracao_min", "marcas", "link"]],
-                     use_container_width=True, hide_index=True,
+                     width="stretch", hide_index=True,
                      column_config={"link": st.column_config.LinkColumn("vídeo")})
     ca = ler("q07_canais")
     if not ca.empty:
@@ -176,7 +176,7 @@ with abas[6]:
                                    color="ja_falou_de_goias", log_x=True,
                                    title="Canais: alcance x engajamento (potenciais parceiros de divulgação)",
                                    labels={"views": "visualizações (log)", "taxa_engajamento_pct": "engajamento %"}),
-                        use_container_width=True)
+                        width="stretch")
 
 # ---------------- Recomendações ----------------
 with abas[7]:
@@ -184,7 +184,8 @@ with abas[7]:
     recs = []
     if not tm.empty:
         top = tm.sort_values("comentarios", ascending=False)
-        dor = tm.sort_values("pct_negativo", ascending=False).iloc[0]
+        relevantes = tm[tm["pct_do_total"] >= 5]   # só temas com volume relevante
+        dor = (relevantes if not relevantes.empty else tm).sort_values("pct_negativo", ascending=False).iloc[0]
         recs.append(f"**Conteúdo e argumentos de venda:** os temas mais discutidos são "
                     f"*{top.iloc[0]['tema']}*, *{top.iloc[1]['tema']}* e *{top.iloc[2]['tema']}*. "
                     "Use-os como pauta de vídeos, posts e roteiro de atendimento.")
@@ -204,6 +205,17 @@ with abas[7]:
                     "Responder rapidamente em canais próprios e divulgar simulação de financiamento "
                     "(tickets de R$ 20 mil a R$ 80 mil) e serviço de pulverização por hectare para quem ainda "
                     "não quer comprar.")
+    if not g.empty:
+        gg = g[g["comentarios_goias"] >= 30].copy()
+        if not gg.empty:
+            gg["dif"] = gg["sent_goias"] - gg["sent_outros"]
+            pior = gg.sort_values("dif").iloc[0]
+            if pior["dif"] < 0:
+                recs.append(f"**Diferencial em Goiás:** nas conversas que citam Goiás, o tema *{pior['tema']}* é "
+                            f"mais negativo que no resto do país (sentimento {pior['sent_goias']:.2f} vs "
+                            f"{pior['sent_outros']:.2f}). É nesse ponto que uma empresa com presença física no "
+                            "estado (atendimento em campo, demonstração e suporte durante a safra) mais pode se "
+                            "diferenciar de vendedores de fora.")
     recs.append("**Parcerias:** os canais com alto engajamento (aba *Conteúdos e canais*) são candidatos a "
                 "parcerias de demonstração em campo, especialmente os que já falam de Goiás.")
     for r in recs:

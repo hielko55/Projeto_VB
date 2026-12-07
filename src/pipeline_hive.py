@@ -10,6 +10,7 @@ Uso:
     python src/pipeline_hive.py            # tudo
     python src/pipeline_hive.py --so-consultas
 """
+import csv
 import os
 import subprocess
 import sys
@@ -22,11 +23,16 @@ CONTAINER = "hive-server"
 HDFS_BASE = "/projeto/drones"
 TABELAS = ["videos", "comentarios", "dim_temas", "dim_intencao"]
 BEELINE = ["beeline", "-u", "jdbc:hive2://localhost:10000", "-n", "root",
-           "--silent=true", "--showWarnings=false"]
+           "--silent=true", "--showWarnings=false",
+           # CROSS JOIN com tabelas-dimensão pequenas (temas, intenção) é intencional
+           "--hiveconf", "hive.strict.checks.cartesian.product=false",
+           "--hiveconf", "hive.mapred.mode=nonstrict"]
 
 
 def sh(args: list[str], capturar=False) -> str:
-    cmd = ["docker", "exec", CONTAINER] + args
+    # UTF-8 na JVM do Beeline para preservar acentos na saída
+    cmd = ["docker", "exec", "-e", "LANG=C.UTF-8", "-e", "HADOOP_CLIENT_OPTS=-Dfile.encoding=UTF-8",
+           CONTAINER] + args
     print("  $", " ".join(args)[:140])
     r = subprocess.run(cmd, capture_output=True)
     out = r.stdout.decode("utf-8", errors="replace")
@@ -69,10 +75,15 @@ def rodar_consultas():
     cfg.DIR_RESULTADOS.mkdir(exist_ok=True)
     for arq in sorted((cfg.RAIZ / "hive" / "consultas").glob("q*.hql")):
         t0 = time.time()
-        csv = sh(BEELINE + ["--outputformat=csv2", "-f", f"/hive/consultas/{arq.name}"], capturar=True)
-        linhas = [l for l in csv.splitlines() if l.strip()]
+        # Envia via -e sem as linhas de comentário: com -f o Beeline imprime "null" para cada uma
+        sql = "\n".join(l for l in arq.read_text(encoding="utf-8").splitlines()
+                        if not l.strip().startswith("--"))
+        # tsv2: o Beeline não escapa vírgulas no csv2; tabs já foram removidos no tratamento
+        saida = sh(BEELINE + ["--outputformat=tsv2", "-e", sql.strip().rstrip(";") + ";"], capturar=True)
+        linhas = [l.rstrip("\r") for l in saida.splitlines() if l.strip() and l.strip() != "null"]
         destino = cfg.DIR_RESULTADOS / f"{arq.stem}.csv"
-        destino.write_text("\n".join(linhas) + "\n", encoding="utf-8")
+        with destino.open("w", encoding="utf-8", newline="") as f:
+            csv.writer(f).writerows(l.split("\t") for l in linhas)
         print(f"    -> results/{destino.name}: {len(linhas) - 1} linhas ({time.time() - t0:.0f}s)")
 
 

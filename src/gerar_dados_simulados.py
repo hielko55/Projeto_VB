@@ -173,6 +173,9 @@ def gerar(n_videos: int):
             c_cidade = random.choice(CIDADES_GO) if (goias and random.random() < 0.35) else random.choice(CIDADES_OUTRAS + CIDADES_GO[:2])
             texto = preencher(random.choice(COMENTARIOS[tema_c][1]), m_modelo if usa_modelo else "drone",
                               cultura, c_cidade, m_marca)
+            if goias and "{cidade}" not in texto and random.random() < 0.15:
+                texto += random.choice([" Aqui em {c} é assim também.", " Sou de {c}.", " Pergunto daqui de {c}, GO."]).format(
+                    c=random.choice(CIDADES_GO))
             atraso = timedelta(days=min(random.expovariate(1 / 40), 700), hours=random.randint(0, 23))
             data_c = min(pub + atraso, FIM)
             comentarios.append({

@@ -31,7 +31,7 @@ services:
     env_file:
       - ./hadoop-hive.env
     environment:
-      HIVE_CORE_CONF_javax_jdo_option_ConnectionURL: "jdbc:postgresql://hive-metastore/metastore"
+      HIVE_CORE_CONF_javax_jdo_option_ConnectionURL: "jdbc:postgresql://hive-metastore-postgresql/metastore"
       SERVICE_PRECONDITION: "hive-metastore:9083"
     volumes:
       - ./data/processed:/dados:ro    # arquivos tratados, enviados ao HDFS a partir daqui
@@ -46,6 +46,7 @@ services:
     env_file:
       - ./hadoop-hive.env
     command: /opt/hive/bin/hive --service metastore
+    restart: on-failure   # tenta novamente se o PostgreSQL ainda não estiver pronto
     environment:
       SERVICE_PRECONDITION: "namenode:50070 datanode:50075 hive-metastore-postgresql:5432"
     ports:
