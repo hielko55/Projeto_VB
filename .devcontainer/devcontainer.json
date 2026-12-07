@@ -1,0 +1,21 @@
+{
+  "name": "Drones Agro - Big Data (Hadoop + Hive)",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "hostRequirements": { "memory": "8gb" },
+  "postCreateCommand": "pip install -r requirements.txt && chmod +x scripts/pipeline.sh",
+  "forwardPorts": [8501, 50070, 10002],
+  "portsAttributes": {
+    "8501": { "label": "Dashboard Streamlit", "onAutoForward": "openBrowser" },
+    "50070": { "label": "HDFS NameNode UI" },
+    "10002": { "label": "HiveServer2 UI" }
+  },
+  "secrets": {
+    "YOUTUBE_API_KEY": { "description": "Chave da YouTube Data API v3 (Google Cloud Console)" }
+  },
+  "customizations": {
+    "vscode": { "extensions": ["ms-python.python"] }
+  }
+}

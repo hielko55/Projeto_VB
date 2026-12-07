@@ -1,0 +1,10 @@
+# dados (não versionar datasets)
+data/raw/*
+data/processed/*
+data/resultados/*
+!data/**/.gitkeep
+# segredos e ambiente
+.env
+.venv/
+__pycache__/
+*.pyc

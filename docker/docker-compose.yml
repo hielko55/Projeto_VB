@@ -1,0 +1,58 @@
+# Cluster Big Data local: HDFS (NameNode + DataNode) + Hive (Metastore em PostgreSQL + HiveServer2)
+# Imagens Big Data Europe (bde2020) - Hadoop 2.7.4 / Hive 2.3.2
+services:
+  namenode:
+    image: bde2020/hadoop-namenode:2.0.0-hadoop2.7.4-java8
+    container_name: namenode
+    environment:
+      - CLUSTER_NAME=drones-agro
+    env_file: ./hadoop-hive.env
+    ports:
+      - "50070:50070"   # interface web do HDFS: http://localhost:50070
+    volumes:
+      - namenode:/hadoop/dfs/name
+      - ../data/processed:/dados/processed
+      - ../ref:/dados/ref
+
+  datanode:
+    image: bde2020/hadoop-datanode:2.0.0-hadoop2.7.4-java8
+    container_name: datanode
+    env_file: ./hadoop-hive.env
+    environment:
+      SERVICE_PRECONDITION: "namenode:50070"
+    ports:
+      - "50075:50075"
+    volumes:
+      - datanode:/hadoop/dfs/data
+
+  hive-metastore-postgresql:
+    image: bde2020/hive-metastore-postgresql:2.3.0
+    container_name: hive-metastore-postgresql
+
+  hive-metastore:
+    image: bde2020/hive:2.3.2-postgresql-metastore
+    container_name: hive-metastore
+    env_file: ./hadoop-hive.env
+    command: /opt/hive/bin/hive --service metastore
+    environment:
+      SERVICE_PRECONDITION: "namenode:50070 datanode:50075 hive-metastore-postgresql:5432"
+    ports:
+      - "9083:9083"
+
+  hive-server:
+    image: bde2020/hive:2.3.2-postgresql-metastore
+    container_name: hive-server
+    env_file: ./hadoop-hive.env
+    environment:
+      HIVE_CORE_CONF_javax_jdo_option_ConnectionURL: "jdbc:postgresql://hive-metastore/metastore"
+      SERVICE_PRECONDITION: "hive-metastore:9083"
+    ports:
+      - "10000:10000"   # HiveServer2 (JDBC)
+      - "10002:10002"   # interface web do HiveServer2
+    volumes:
+      - ../hive:/hive
+      - ../data/resultados:/resultados
+
+volumes:
+  namenode:
+  datanode:
