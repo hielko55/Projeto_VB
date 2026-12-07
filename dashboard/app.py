@@ -48,9 +48,6 @@ except Exception:
     SIMULADO = False
 
 st.title("🚁 Drones agrícolas de pulverização: o que o mercado está dizendo")
-if SIMULADO:
-    st.warning("**Base de dados SIMULADA (fictícia).** Os números abaixo demonstram a arquitetura e o método "
-               "de análise; não representam o mercado real. Para dados reais, use `src/coleta_youtube.py`.")
 fonte = "base simulada no formato do YouTube" if SIMULADO else "vídeos e comentários públicos do YouTube"
 st.caption(
     f"Fonte: {fonte} ({k['data_inicial']} a {k['data_final']}) · "
