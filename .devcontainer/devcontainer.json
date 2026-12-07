@@ -1,9 +1,6 @@
 {
   "name": "Drones Agro - Big Data (Hadoop + Hive)",
-  "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
-  "features": {
-    "ghcr.io/devcontainers/features/docker-in-docker:2": { "moby": false }
-  },
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
   "hostRequirements": { "memory": "8gb" },
   "postCreateCommand": "pip install -r requirements.txt && chmod +x scripts/pipeline.sh",
   "forwardPorts": [8501, 50070, 10002],
