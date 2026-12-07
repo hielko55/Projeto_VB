@@ -3,6 +3,7 @@
 Lê os resultados das consultas HiveQL exportados em results/*.csv.
 Uso:  streamlit run dashboard/app.py
 """
+import json
 from pathlib import Path
 
 import pandas as pd
@@ -41,9 +42,18 @@ if kpi.empty:
     st.stop()
 k = kpi.iloc[0]
 
+try:
+    SIMULADO = json.loads((RES / "meta.json").read_text(encoding="utf-8")).get("fonte") == "simulada"
+except Exception:
+    SIMULADO = False
+
 st.title("🚁 Drones agrícolas de pulverização: o que o mercado está dizendo")
+if SIMULADO:
+    st.warning("**Base de dados SIMULADA (fictícia).** Os números abaixo demonstram a arquitetura e o método "
+               "de análise; não representam o mercado real. Para dados reais, use `src/coleta_youtube.py`.")
+fonte = "base simulada no formato do YouTube" if SIMULADO else "vídeos e comentários públicos do YouTube"
 st.caption(
-    f"Fonte: vídeos e comentários públicos do YouTube ({k['data_inicial']} a {k['data_final']}) · "
+    f"Fonte: {fonte} ({k['data_inicial']} a {k['data_final']}) · "
     "Armazenamento: Hadoop HDFS · Análise: Apache Hive (HiveQL) · Projeto Integrador V-B PUC Goiás"
 )
 

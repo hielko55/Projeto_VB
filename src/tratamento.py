@@ -157,6 +157,13 @@ def main():
     salvar_tsv(pd.DataFrame([{"tema": k, "regex": v} for k, v in cfg.TEMAS.items()]), "dim_temas.tsv")
     salvar_tsv(pd.DataFrame([{"regex": cfg.INTENCAO_COMPRA}]), "dim_intencao.tsv")
 
+    # Registra a origem da base para o dashboard (dados simulados x coleta real)
+    simulado = any("SIMULADO" in p.name for p in cfg.DIR_RAW.glob("videos_*.jsonl"))
+    cfg.DIR_RESULTADOS.mkdir(exist_ok=True)
+    (cfg.DIR_RESULTADOS / "meta.json").write_text(
+        json.dumps({"fonte": "simulada" if simulado else "youtube_api"}), encoding="utf-8")
+    print(f"Fonte da base: {'SIMULADA (fictícia)' if simulado else 'YouTube Data API (real)'}")
+
 
 if __name__ == "__main__":
     main()

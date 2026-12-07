@@ -7,6 +7,12 @@ armazena no **Hadoop HDFS**, analisa com **Apache Hive (HiveQL)** e apresenta os
 **dashboard Streamlit**. O objetivo é apoiar a tomada de decisão de uma empresa de Goiás
 que comercializa drones de pulverização (faixa de R$ 20 mil a R$ 80 mil).
 
+> ⚠️ **Sobre os dados desta entrega:** os resultados apresentados vêm de uma **base simulada (fictícia)**,
+> gerada por `src/gerar_dados_simulados.py` no mesmo formato da YouTube Data API. Ela demonstra
+> a arquitetura e o método de análise, mas **não representa o mercado real**. O coletor real
+> (`src/coleta_youtube.py`) está pronto: basta configurar a chave da API e rodá-lo no lugar do gerador.
+> O restante do pipeline não muda.
+
 ## Perguntas de negócio
 
 1. O interesse por pulverização com drones está crescendo?
@@ -76,8 +82,9 @@ cp .env.example .env        # e preencha YOUTUBE_API_KEY
 # 3. Subir o ambiente Hadoop + Hive (a primeira vez baixa ~2 GB de imagens)
 docker compose up -d
 
-# 4. Coleta e tratamento
-python src/coleta_youtube.py
+# 4. Coleta e tratamento: escolha UMA das fontes
+python src/gerar_dados_simulados.py   # base SIMULADA (fictícia), usada nesta entrega
+# python src/coleta_youtube.py        # coleta REAL (requer YOUTUBE_API_KEY no .env)
 python src/tratamento.py
 
 # 5. HDFS + Hive (envia os dados, cria tabelas e executa as consultas)
