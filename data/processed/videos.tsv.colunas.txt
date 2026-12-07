@@ -1,0 +1,1 @@
+video_id	termos_busca	titulo	canal	data_publicacao	ano_mes	views	likes	n_comentarios	duracao_seg	marcas	culturas	menciona_goias	texto_norm
