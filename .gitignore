@@ -1,3 +1,9 @@
+# Datasets não são versionados (exigência do projeto + LGPD)
+data/
+
+# Segredos
+.env
+
 # Python
 __pycache__/
 *.pyc

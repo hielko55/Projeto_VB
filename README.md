@@ -2,6 +2,9 @@
 
 **Projeto Integrador V-B · Big Data e Inteligência Artificial · PUC Goiás (2026)**
 
+**Dashboard on-line:** https://projetovb-z7yzjsnhadmmjb6uluw287.streamlit.app/
+· **Relatório técnico:** [docs/Relatorio_Tecnico_PI5B_Drones_Agricolas.docx](docs/Relatorio_Tecnico_PI5B_Drones_Agricolas.docx)
+
 Solução de Big Data que coleta dados públicos do YouTube sobre drones agrícolas de pulverização,
 armazena no **Hadoop HDFS**, analisa com **Apache Hive (HiveQL)** e apresenta os indicadores em um
 **dashboard Streamlit**. O objetivo é apoiar a tomada de decisão de uma empresa de Goiás

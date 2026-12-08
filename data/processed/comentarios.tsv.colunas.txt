@@ -1,1 +1,0 @@
-comment_id	video_id	autor_hash	texto	texto_norm	likes	data_publicacao	ano_mes	eh_resposta	sent_score	sentimento	marcas	culturas	menciona_goias
